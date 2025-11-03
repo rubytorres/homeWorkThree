@@ -280,7 +280,7 @@ public class CSArrayList<E> extends AbstractList<E> {
             if (theData[i] == null && item == null) {
                 return i;
             }
-            if (theData[i].equals(item)) {
+            if (item.equals(theData[i])) {
                 return i;
             }
         }

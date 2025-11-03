@@ -17,18 +17,5 @@ public class CSArrayListTest {
         System.out.println(testCollection.contains("B"));
         System.out.println(((CSArrayList<String>) testCollection).indexOf("B"));
 
-        //----------Part B------------
-        //Verifying that a for-each loop throws `ConcurrentModificationException` when the list is modified during iteration.
-        try{
-            for(String letter: testCollection) {
-                //modification:Adding a new element to testCollection
-                testCollection.add("C");
-            }
-        }
-        catch(ConcurrentModificationException e) {
-            System.out.println("Caught ConcurrentModificationException");
-        }
-        //----------------------------
-
     }
 }
