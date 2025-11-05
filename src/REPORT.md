@@ -17,4 +17,4 @@ As N increased, the append time values became bigger. Initially, the append time
 ## Design Decisions and PitFall
 Firstly, Part A was the easiest to complete because the methods I had to implement were familiar to me. As for Part B, I still didn’t fully understand the fail-fast concept, so I went to look at the slides posted on canvas again. For Part C, I didn’t know how to efficiently shift all of the theData array elements before adding the c elements in the array. Later, I figured out I could use the arraycopy() method and a method from Part A to complete Part C.
 Overall, I spent most of my time doing Part E and the benchmark. I got a lot of warnings throughout the whole working process, especially while I was doing the benchmark, so I was careful and looked at whether they were serious or not. In total, there were a lot of challenges but I tried my best to complete each Part, although I may not have included the most efficient solutions. 
-
+    
