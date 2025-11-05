@@ -11,7 +11,7 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("The for each loop successfully throws 'ConcurrentModificationException' when the list is modified during iteration")
     void testFailFastIterator(){
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<>();
         list.add("E");
         list.add("Y");
         list.add("E");
@@ -28,14 +28,14 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("Adding elements at index 0, size, and size - 1 works correctly")
     void testEdgeIndexCases() {
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<>();
         list.add("U");
         list.add("B");
 
         //index 0
-        assertEquals("U",list.get(0));
-        list.add(0, "R");
-        assertEquals("R", list.get(0));
+        assertEquals("U",list.getFirst());
+        list.addFirst("R");
+        assertEquals("R", list.getFirst());
 
         //index size
         list.add(list.size(), "Y");
@@ -51,7 +51,7 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("Add all method works when a new string list is added to a different list")
     void testAddAll() {
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<>();
         list.add("C");
         list.add("A");
         list.add("T");
@@ -67,21 +67,21 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("successfully tested multiple resizes")
     void testMultipleResizes(){
-        CSArrayList<Integer> list = new CSArrayList();
+        CSArrayList<Integer> list = new CSArrayList<>();
         for(int i = 0; i < 100; i++) {
             list.add(i);
         }
 
             assertEquals(100, list.size());
-            assertEquals(0, list.get(0));
+            assertEquals(0, list.getFirst());
             assertEquals(99, list.get(99));
 
     }
 
     @Test
-    @DisplayName("test will not run because list has nulls")
+    @DisplayName("Test will not run because the indexOf method in CSArrayList does not check for null correctly")
     void testSearchWithDuplicatesAndNulls(){
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<String>();
         list.add("F");
         list.add(null);
         list.add("U");
@@ -99,7 +99,7 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("remove(Object) removes an element present in the array and returns true")
     void testRemoveObjectPresent(){
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<>();
         list.add("A");
         list.add("B");
 
@@ -110,7 +110,7 @@ class CSArrayListLabTests {
     @Test
     @DisplayName("remove(Object) returns false when you try to remove an absent element")
     void testRemoveObjectAbsent(){
-        CSArrayList<String> list = new CSArrayList();
+        CSArrayList<String> list = new CSArrayList<>();
         list.add("T");
 
         assertFalse(list.remove("O"));
